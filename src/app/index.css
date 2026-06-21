@@ -1,0 +1,88 @@
+
+
+/* Базовые стили */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+/* Стили  Layout */
+.layout-container {
+  min-height: 100vh;
+}
+
+.logo {
+  color: white;
+  float: left;
+  font-weight: bold;
+  font-size: 18px;
+  margin-right: 24px;
+}
+
+.main-content {
+  padding: 24px;
+}
+
+.footer {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* Стили для Home.jsx */
+.page-title {
+  margin-bottom: 20px;
+}
+
+.loading-block {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.error-message {
+  color: #ff4d4f;
+  text-align: center;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* Стили для картинок внутри карточек */
+.image-wrapper {
+  text-align: center;
+  padding: 10px 0;
+  background-color: #ffffff;
+}
+
+.product-img {
+  height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+
+}
+
+/* Стили для текста цены */
+.price-text {
+  font-weight: bold;
+  color: #1890ff;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* Добавляем флекс для самой карточки */
+.product-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card .ant-card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-description-text {
+  flex-grow: 1;
+  margin-bottom: 10px;
+}
