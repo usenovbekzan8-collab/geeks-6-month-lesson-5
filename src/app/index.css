@@ -86,3 +86,33 @@ body {
   flex-grow: 1;
   margin-bottom: 10px;
 }
+
+.auth-page {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form-wrapper {
+  margin-top: 24px;
+}
+
+.auth-alert {
+  margin-bottom: 16px;
+}
+
+.auth-switch-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  color: #1677ff;
+  background: transparent;
+  cursor: pointer;
+}

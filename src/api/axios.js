@@ -7,5 +7,16 @@ const createAxios = () =>
     })
 
 const $mainApi = createAxios()
+const $authApi = createAxios()
 
-export {$mainApi}
+$authApi.interceptors.request.use(
+    (config) => {
+        const accessToken = localStorage.getItem('accessToken')
+        if (accessToken) {
+            config.headers.Authorization =`Bearer ${accessToken}`
+        }
+        return config
+    }
+)
+
+export {$mainApi, $authApi}
