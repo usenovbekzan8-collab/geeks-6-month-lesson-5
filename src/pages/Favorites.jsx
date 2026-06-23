@@ -1,9 +1,10 @@
 import { Card, Col, Row, Spin } from "antd";
 import { useFavoritesQuery } from "../store/products-store";
+import { getCollectionItems } from "../store/get-collection-items";
 
 export const Favorites = () => {
     const { data, isLoading, error } = useFavoritesQuery();
-    const favorites = data?.data || [];
+    const favorites = getCollectionItems(data, ["products", "favorites"]);
 
     if (isLoading) {
         return (

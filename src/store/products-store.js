@@ -21,6 +21,16 @@ export const useFavoritesQuery = () => {
     })
 }
 
+export const useBasketQuery = () => {
+    return useQuery({
+        queryKey: ['basket'],
+        queryFn: async () => {
+            const { data } = await $authApi.get('/Cart')
+            return data
+        }
+    })
+}
+
 export const useToggleFavoriteMutation = () => {
     const queryClient = useQueryClient()
 
@@ -31,12 +41,42 @@ export const useToggleFavoriteMutation = () => {
                 return data
             }
 
-            const { data } = await $authApi.post('/Favorites', { product: productId })
+            const { data } = await $authApi.post('/Favorites', { productId })
             return data
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['products'] })
             queryClient.invalidateQueries({ queryKey: ['favorites'] })
+        }
+    })
+}
+
+export const useAddToBasketMutation = () => {
+    const queryClient = useQueryClient()
+
+    return useMutation({
+        mutationFn: async (productId) => {
+            const { data } = await $authApi.post('/Cart', { productId, quantity: 1 })
+            return data
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['products'] })
+            queryClient.invalidateQueries({ queryKey: ['basket'] })
+        }
+    })
+}
+
+export const useDeleteFromBasketMutation = () => {
+    const queryClient = useQueryClient()
+
+    return useMutation({
+        mutationFn: async (productId) => {
+            const { data } = await $authApi.delete(`/Cart/${productId}`)
+            return data
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['products'] })
+            queryClient.invalidateQueries({ queryKey: ['basket'] })
         }
     })
 }

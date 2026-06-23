@@ -1,10 +1,11 @@
-import { HeartFilled, HeartOutlined } from "@ant-design/icons";
-import { useProductsQuery, useToggleFavoriteMutation } from "../store/products-store";
+import { HeartFilled, HeartOutlined, ShoppingCartOutlined } from "@ant-design/icons";
+import { useAddToBasketMutation, useProductsQuery, useToggleFavoriteMutation } from "../store/products-store";
 import { Button, Card, Col, Row, Spin, message } from "antd";
 
 export const Home = () => {
     const { data, isLoading, error } = useProductsQuery();
     const { mutate: toggleFavorite, isPending } = useToggleFavoriteMutation();
+    const { mutate: addToBasket, isPending: isAddingToBasket } = useAddToBasketMutation();
 
     const handleFavoriteClick = (item) => {
         toggleFavorite(
@@ -17,6 +18,19 @@ export const Home = () => {
                 }
             }
         )
+    }
+
+    const handleAddToBasketClick = (productId) => {
+        addToBasket(productId, {
+            onSuccess: () => {
+                message.success("Товар добавлен в корзину")
+            },
+            onError: (error) => {
+                if (error?.response?.status === 401) {
+                    message.warning("Пожалуйста, войдите в систему или зарегистрируйтесь")
+                }
+            }
+        })
     }
 
     if (isLoading) {
@@ -63,6 +77,14 @@ export const Home = () => {
                             )}
                             <p className="product-description-text">{item.description}</p>
                             <p className="price-text">Цена: {item.price} сом</p>
+                            <Button
+                                type="primary"
+                                icon={<ShoppingCartOutlined />}
+                                loading={isAddingToBasket}
+                                onClick={() => handleAddToBasketClick(item._id)}
+                            >
+                                В корзину
+                            </Button>
                         </Card>
                     </Col>
                 ))}
