@@ -80,3 +80,36 @@ export const useDeleteFromBasketMutation = () => {
         }
     })
 }
+
+export const useCreateOrderMutation = () => {
+    const queryClient = useQueryClient()
+
+    return useMutation({
+        mutationFn: async ({ order, cartItems }) => {
+            const { data } = await $authApi.post('/Orders', order)
+
+            await Promise.all(
+                cartItems.map((item) => {
+                    const product = item.product || item
+                    return $authApi.delete(`/Cart/${product._id}`)
+                })
+            )
+
+            return data
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['basket'] })
+            queryClient.invalidateQueries({ queryKey: ['orders'] })
+        }
+    })
+}
+
+export const useOrdersQuery = () => {
+    return useQuery({
+        queryKey: ['orders'],
+        queryFn: async () => {
+            const { data } = await $authApi.get('/Orders')
+            return data
+        }
+    })
+}

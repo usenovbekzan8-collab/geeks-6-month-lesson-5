@@ -116,3 +116,8 @@ body {
   background: transparent;
   cursor: pointer;
 }
+
+.order-form-card {
+  margin-top: 24px;
+  max-width: 640px;
+}
